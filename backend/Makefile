@@ -4,7 +4,10 @@ dev:
 test:
     export ENVIRONMENT=TEST && go test
 
-install:
+run_docker_images:
+	sudo docker compose up -d
+
+install_dependencies:
 	go mod download
 
 build:

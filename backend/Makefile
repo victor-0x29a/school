@@ -17,6 +17,15 @@ drop-databases:
 	docker rm -f school_postgres
 	docker rm -f school_postgres_test
 
+
+load-sql-file-test-environment:
+	@set -a; \
+	. ./.env; \
+	docker cp School.sql school_postgres:/tmp/School.sql; \
+	docker exec -e PGPASSWORD=$$DATABASE_PASSWORD -it school_postgres_test \
+	psql -U $$DATABASE_USER -d $$DATABASE_NAME -f /tmp/School.sql
+
+
 load-sql-file:
 	@set -a; \
 	. ./.env; \

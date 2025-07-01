@@ -11,7 +11,7 @@ type SchoolConfig struct {
 	DATABASE_USER     string
 	DATABASE_HOST     string
 	DATABASE_PASSWORD string
-	DATABASE_TABLE    string
+	DATABASE_NAME     string
 }
 
 var Config = SchoolConfig{}
@@ -33,7 +33,7 @@ func Init() {
 	} else {
 		Config.DATABASE_PORT = viper.GetString("DATABASE_PORT")
 	}
-	Config.DATABASE_TABLE = viper.GetString("DATABASE_TABLE")
+	Config.DATABASE_NAME = viper.GetString("DATABASE_NAME")
 	Config.DATABASE_USER = viper.GetString("DATABASE_USER")
 
 }

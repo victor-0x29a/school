@@ -4,11 +4,22 @@ dev:
 test:
     export ENVIRONMENT=TEST && go test
 
-run_docker_images:
+create-databases:
 	sudo docker compose up -d
 
-install_dependencies:
+install-dependencies:
 	go mod download
 
 build:
 	go build
+
+drop-databases:
+	docker rm -f school_postgres
+	docker rm -f school_postgres_test
+
+load-sql-file:
+	@set -a; \
+	. ./.env; \
+	docker cp School.sql school_postgres:/tmp/School.sql; \
+	docker exec -e PGPASSWORD=$$DATABASE_PASSWORD -it school_postgres \
+	psql -U $$DATABASE_USER -d $$DATABASE_NAME -f /tmp/School.sql

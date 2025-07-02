@@ -22,7 +22,7 @@ services:
           - POSTGRES_USER=postgres
           - POSTGRES_DB=school_backend
     ports:
-      - "5433:5433"
+      - "5433:5432"
     volumes:
       - pgtestdata:/var/lib/postgresql/data
 

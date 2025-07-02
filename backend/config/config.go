@@ -17,10 +17,20 @@ type SchoolConfig struct {
 var Config = SchoolConfig{}
 
 func Init() {
-	err := godotenv.Load(".env")
+	viper.AutomaticEnv()
 
-	if err != nil {
-		panic(err)
+	isTestEnvironment := viper.GetString("ENVIRONMENT") == "TEST"
+
+	if isTestEnvironment {
+		err := godotenv.Load("../.env")
+		if err != nil {
+			panic(err)
+		}
+	} else {
+		err := godotenv.Load(".env")
+		if err != nil {
+			panic(err)
+		}
 	}
 
 	viper.AutomaticEnv()
@@ -28,7 +38,7 @@ func Init() {
 	Config.API_PORT = viper.GetInt("API_PORT")
 	Config.DATABASE_HOST = viper.GetString("DATABASE_HOST")
 	Config.DATABASE_PASSWORD = viper.GetString("DATABASE_PASSWORD")
-	if viper.GetString("ENVIRONMENT") == "TEST" {
+	if isTestEnvironment {
 		Config.DATABASE_PORT = viper.GetString("TEST_DATABASE_PORT")
 	} else {
 		Config.DATABASE_PORT = viper.GetString("DATABASE_PORT")

@@ -2,7 +2,7 @@ dev:
 	export ENVIRONMENT=DEVELOPMENT && go run main.go
 
 test:
-    export ENVIRONMENT=TEST && go test
+	export ENVIRONMENT=TEST && go test ./controllers
 
 create-databases:
 	sudo docker compose up -d
@@ -21,7 +21,7 @@ drop-databases:
 load-sql-file-test-environment:
 	@set -a; \
 	. ./.env; \
-	docker cp School.sql school_postgres:/tmp/School.sql; \
+	docker cp School.sql school_postgres_test:/tmp/School.sql; \
 	docker exec -e PGPASSWORD=$$DATABASE_PASSWORD -it school_postgres_test \
 	psql -U $$DATABASE_USER -d $$DATABASE_NAME -f /tmp/School.sql
 

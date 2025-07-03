@@ -2,8 +2,10 @@ package main
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/gin-gonic/gin"
+	ginratelimit "github.com/ljahier/gin-ratelimit"
 	"github.com/victor-0x29a/school/config"
 	"github.com/victor-0x29a/school/controllers"
 	"github.com/victor-0x29a/school/database"
@@ -46,7 +48,11 @@ func main() {
 			Service: commonService,
 		}
 
+		tbCommon := ginratelimit.NewTokenBucket(5, 15*time.Minute)
+
 		common := router.Group("/common")
+		common.Use(ginratelimit.RateLimitByIP(tbCommon))
+
 		common.GET("/ping", commonController.Ping)
 	}
 

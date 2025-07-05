@@ -1,0 +1,42 @@
+name: School Specs
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go-version: ["1.23.x"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Go ${{ matrix.go-version }}
+        uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go-version }}
+
+      - name: Install Docker Compose
+        run: sudo apt-get update && sudo apt-get install docker-compose -y
+
+      - name: Up containers
+        run: docker-compose up -d
+
+      - name: Wait for database
+        run: |
+          until docker exec school_postgres_test pg_isready; do
+            echo "Waiting the database..."
+            sleep 2
+          done
+
+      - name: Install dependencies
+        run: make intall
+
+      - name: Create databases
+        run: make create-databases
+
+      - name: Load SQL file
+        run: make load-sql-file
+
+      - name: Run tests
+        run: make test

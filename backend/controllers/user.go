@@ -32,7 +32,11 @@ func (controller UserController) CreateUser(c *gin.Context) {
 	_, err = controller.Service.CreateUser(userData)
 
 	if err != nil {
-		c.JSON(http.StatusUnprocessableEntity, gin.H{"error": "Failed to create user"})
+		c.JSON(http.StatusUnprocessableEntity, serializers.ValidationErrorResponse{
+			Errors: []string{
+				"Failed to create",
+			},
+		})
 		return
 	}
 

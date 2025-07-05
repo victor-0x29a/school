@@ -129,3 +129,39 @@ func TestMustRejectMinYear(t *testing.T) {
 	assert.Contains(t, response.Errors[0], "'DateBirth' failed on the 'minyear' tag")
 	assert.Equal(t, http.StatusUnprocessableEntity, w.Code)
 }
+
+func TestMustRejectDuplicatedEmail(t *testing.T) {
+	defer testutils.ClearDatabase()
+	router := testutils.SetupRouterTest()
+
+	w := httptest.NewRecorder()
+	w2 := httptest.NewRecorder()
+
+	user := dtos.User{
+		Id:        "",
+		Name:      "Victor Cesar",
+		Email:     "cartoonbr494@gmail.com",
+		Password:  "senha123",
+		DateBirth: time.Now().UTC().AddDate(-18, 0, 0),
+		Role:      "student",
+	}
+	body, _ := json.Marshal(user)
+	req, _ := http.NewRequest("POST", "/users/create", bytes.NewBuffer(body))
+	req.Header.Set("Content-Type", "application/json")
+
+	router.ServeHTTP(w, req)
+
+	assert.Equal(t, http.StatusCreated, w.Code)
+
+	req2, _ := http.NewRequest("POST", "/users/create", bytes.NewBuffer(body))
+
+	req.Header.Set("Content-Type", "application/json")
+
+	router.ServeHTTP(w2, req2)
+
+	response := serializers.ValidationErrorResponse{}
+	_ = json.Unmarshal(w2.Body.Bytes(), &response)
+
+	assert.Equal(t, response.Errors[0], "Failed to create")
+	assert.Equal(t, http.StatusUnprocessableEntity, w2.Code)
+}

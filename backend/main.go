@@ -11,6 +11,7 @@ import (
 	"github.com/victor-0x29a/school/database"
 	"github.com/victor-0x29a/school/repositories"
 	"github.com/victor-0x29a/school/services"
+	"github.com/victor-0x29a/school/validators"
 )
 
 func SetupRouter() *gin.Engine {
@@ -21,6 +22,7 @@ func SetupRouter() *gin.Engine {
 
 func main() {
 	config.Init()
+	validators.Init()
 	conn, err := database.Connect()
 
 	if err != nil {
@@ -36,6 +38,22 @@ func main() {
 	}
 
 	router := SetupRouter()
+
+	{
+		usersRepository := repositories.UserRepository{
+			Db: conn,
+		}
+		usersService := services.UserService{
+			Repository: usersRepository,
+		}
+		usersController := controllers.UserController{
+			Service: usersService,
+		}
+
+		users := router.Group("/users")
+
+		users.POST("/create", usersController.CreateUser)
+	}
 
 	{
 		commonRepository := repositories.CommonRepository{

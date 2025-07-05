@@ -7,7 +7,7 @@ test:
 create-databases:
 	sudo docker compose up -d
 
-install-dependencies:
+install:
 	go mod download
 
 build:

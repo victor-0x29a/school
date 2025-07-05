@@ -1,6 +1,4 @@
--- Adiciona DROP TABLE IF EXISTS para garantir que as tabelas sejam recriadas do zero
--- A ordem é importante para evitar problemas de dependência de chave estrangeira ao dropar
-DROP TABLE IF EXISTS "user_test_history" CASCADE; -- Nova tabela de junção
+DROP TABLE IF EXISTS "user_test_history" CASCADE;
 DROP TABLE IF EXISTS "tests" CASCADE;
 DROP TABLE IF EXISTS "quest" CASCADE;
 DROP TABLE IF EXISTS "history_tests" CASCADE;
@@ -15,7 +13,6 @@ CREATE TABLE "users" (
   "password" varchar(64) NOT NULL,
   "date_birth" date NOT NULL,
   "role" varchar NOT NULL
-  -- A coluna "tests_results" foi removida daqui, pois será tratada por uma tabela de junção
 );
 
 CREATE TABLE "school_subjects" (
@@ -25,7 +22,7 @@ CREATE TABLE "school_subjects" (
 
 CREATE TABLE "history_tests" (
   "id" integer PRIMARY KEY,
-  "test_id" varchar NOT NULL, -- Renomeado de "test" para "test_id" e tipo alterado para varchar
+  "test_id" varchar NOT NULL,
   "result" float NOT NULL
 );
 
@@ -48,7 +45,7 @@ CREATE TABLE "tests" (
   "created_at" date NOT NULL
 );
 
--- Nova tabela de junção para o relacionamento muitos-para-muitos entre users e history_tests
+-- Junção para o relacionamento muitos-para-muitos entre users e history_tests
 CREATE TABLE "user_test_history" (
   "user_id" varchar NOT NULL,
   "history_test_id" integer NOT NULL,
@@ -58,7 +55,6 @@ CREATE TABLE "user_test_history" (
 );
 
 -- Chaves Estrangeiras (ALTER TABLE)
--- A chave estrangeira de users para history_tests foi substituída pela tabela de junção acima.
 
 ALTER TABLE "tests" ADD FOREIGN KEY ("school_subject") REFERENCES "school_subjects" ("id");
 

@@ -6,13 +6,14 @@ import (
 )
 
 type SchoolConfig struct {
-	API_PORT          int
-	APP_JWT_SECRET    string
-	DATABASE_PORT     string
-	DATABASE_USER     string
-	DATABASE_HOST     string
-	DATABASE_PASSWORD string
-	DATABASE_NAME     string
+	API_PORT            int
+	APP_JWT_SECRET      string
+	DATABASE_PORT       string
+	DATABASE_USER       string
+	DATABASE_HOST       string
+	DATABASE_PASSWORD   string
+	DATABASE_NAME       string
+	IS_TEST_ENVIRONMENT bool
 }
 
 var Config = SchoolConfig{}
@@ -47,5 +48,6 @@ func Init() {
 	Config.DATABASE_NAME = viper.GetString("DATABASE_NAME")
 	Config.DATABASE_USER = viper.GetString("DATABASE_USER")
 	Config.APP_JWT_SECRET = viper.GetString("APP_JWT_SECRET")
+	Config.IS_TEST_ENVIRONMENT = isTestEnvironment
 
 }

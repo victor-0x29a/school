@@ -42,3 +42,35 @@ func (controller UserController) CreateUser(c *gin.Context) {
 
 	c.Status(http.StatusCreated)
 }
+
+func (controller UserController) Login(c *gin.Context) {
+	loginData := &dtos.LoginRequest{}
+
+	if err := c.ShouldBindJSON(loginData); err != nil {
+		c.JSON(http.StatusUnprocessableEntity, serializers.SerializeValidatorError(err))
+		return
+	}
+
+	err := validators.Validate.Struct(loginData)
+
+	if err != nil {
+		c.JSON(http.StatusUnprocessableEntity, serializers.SerializeValidatorError(err))
+		return
+	}
+
+	userData, token, err := controller.Service.Login(*loginData)
+
+	defaultErrorResponse := serializers.ValidationErrorResponse{
+		Errors: []string{
+			"Try again later",
+		},
+	}
+
+	if userData == nil || err != nil || token == "" {
+		c.JSON(http.StatusUnprocessableEntity, defaultErrorResponse)
+		return
+	}
+
+	c.Header("Authorization", token)
+	c.Status(http.StatusOK)
+}

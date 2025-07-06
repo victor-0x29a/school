@@ -27,7 +27,7 @@ CREATE TABLE "history_tests" (
 );
 
 CREATE TABLE "quest" (
-  "id" integer PRIMARY KEY,
+  "id" integer PRIMARY KEY AUTO_INCREMENT,
   "is_checkable" boolean,
   "question" varchar(350) NOT NULL,
   "options" text[] CHECK (cardinality(options) <= 350),
@@ -39,9 +39,8 @@ CREATE TABLE "quest" (
 CREATE TABLE "tests" (
   "id" varchar PRIMARY KEY,
   "title" varchar(100) NOT NULL,
-  "quests" integer NOT NULL,
+  "quests" integer[] NOT NULL,
   "school_subject" integer NOT NULL,
-  "max_score" float NOT NULL,
   "created_at" date NOT NULL
 );
 
@@ -59,5 +58,3 @@ CREATE TABLE "user_test_history" (
 ALTER TABLE "tests" ADD FOREIGN KEY ("school_subject") REFERENCES "school_subjects" ("id");
 
 ALTER TABLE "history_tests" ADD FOREIGN KEY ("test_id") REFERENCES "tests" ("id"); -- Referencia "test_id" (varchar) para "tests.id" (varchar)
-
-ALTER TABLE "tests" ADD FOREIGN KEY ("quests") REFERENCES "quest" ("id");

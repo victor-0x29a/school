@@ -1,0 +1,78 @@
+package main
+
+import (
+	"fmt"
+	"time"
+
+	"github.com/gin-gonic/gin"
+	ginratelimit "github.com/ljahier/gin-ratelimit"
+	"github.com/victor-0x29a/school/config"
+	"github.com/victor-0x29a/school/controllers"
+	"github.com/victor-0x29a/school/database"
+	"github.com/victor-0x29a/school/repositories"
+	"github.com/victor-0x29a/school/services"
+	"github.com/victor-0x29a/school/validators"
+)
+
+func SetupRouter() *gin.Engine {
+	router := gin.Default()
+
+	return router
+}
+
+func main() {
+	config.Init()
+	validators.Init()
+	conn, err := database.Connect()
+
+	if err != nil {
+		panic(err)
+	}
+
+	err = conn.Ping()
+
+	if err != nil {
+		panic(err)
+	} else {
+		fmt.Printf("\nConnection openned\n")
+	}
+
+	router := SetupRouter()
+
+	{
+		usersRepository := repositories.UserRepository{
+			Db: conn,
+		}
+		usersService := services.UserService{
+			Repository: usersRepository,
+		}
+		usersController := controllers.UserController{
+			Service: usersService,
+		}
+
+		users := router.Group("/users")
+
+		users.POST("/create", usersController.CreateUser)
+	}
+
+	{
+		commonRepository := repositories.CommonRepository{
+			Db: conn,
+		}
+		commonService := services.CommonService{
+			Repository: commonRepository,
+		}
+		commonController := controllers.CommonController{
+			Service: commonService,
+		}
+
+		tbCommon := ginratelimit.NewTokenBucket(5, 15*time.Minute)
+
+		common := router.Group("/common")
+		common.Use(ginratelimit.RateLimitByIP(tbCommon))
+
+		common.GET("/ping", commonController.Ping)
+	}
+
+	router.Run()
+}

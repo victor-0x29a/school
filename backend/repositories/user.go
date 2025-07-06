@@ -23,3 +23,20 @@ func (repo UserRepository) CreateUser(userData *dtos.User) (string, error) {
 
 	return generatedId, nil
 }
+
+func (repo UserRepository) GetUserByEmail(email string) (*dtos.User, error) {
+	query := `SELECT id, name, email, password, date_birth, role FROM users WHERE email = $1`
+	row := repo.Db.QueryRow(query, email)
+
+	user := &dtos.User{}
+	err := row.Scan(&user.Id, &user.Name, &user.Email, &user.Password, &user.DateBirth, &user.Role)
+
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil
+		}
+		return nil, err
+	}
+
+	return user, nil
+}

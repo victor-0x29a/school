@@ -35,6 +35,7 @@ func SetupRouterTest() *gin.Engine {
 
 		users := router.Group("/users")
 		users.POST("/create", userController.CreateUser)
+		users.POST("/login", userController.Login)
 	}
 
 	{

@@ -6,6 +6,8 @@ toolchain go1.23.10
 
 require github.com/stretchr/testify v1.10.0
 
+require github.com/golang-jwt/jwt/v5 v5.2.2 // indirect
+
 require (
 	github.com/bytedance/sonic v1.11.6 // indirect
 	github.com/bytedance/sonic/loader v0.1.1 // indirect

@@ -57,8 +57,9 @@ func (service UserService) Login(requestParams dtos.LoginRequest) (*dtos.User, s
 	var key []byte = []byte(config.Config.APP_JWT_SECRET)
 
 	claims := jwt.MapClaims{
-		"sub": user.Id,
-		"exp": time.Now().Add(time.Hour * 2).Unix(),
+		"sub":  user.Id,
+		"exp":  time.Now().Add(time.Hour * 2).Unix(),
+		"role": user.Role,
 	}
 
 	var token *jwt.Token = jwt.NewWithClaims(jwt.SigningMethodHS256, claims)

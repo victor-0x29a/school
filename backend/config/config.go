@@ -14,6 +14,7 @@ type SchoolConfig struct {
 	DATABASE_PASSWORD   string
 	DATABASE_NAME       string
 	IS_TEST_ENVIRONMENT bool
+	OPENAI_SECRET       string
 }
 
 var Config = SchoolConfig{}
@@ -49,5 +50,6 @@ func Init() {
 	Config.DATABASE_USER = viper.GetString("DATABASE_USER")
 	Config.APP_JWT_SECRET = viper.GetString("APP_JWT_SECRET")
 	Config.IS_TEST_ENVIRONMENT = isTestEnvironment
+	Config.OPENAI_SECRET = viper.GetString("OPENAI_SECRET")
 
 }

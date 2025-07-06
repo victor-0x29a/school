@@ -6,9 +6,9 @@ import (
 	"net/http"
 
 	"github.com/gin-gonic/gin"
-	"github.com/golang-jwt/jwt/v5"
 	"github.com/victor-0x29a/school/config"
 	"github.com/victor-0x29a/school/serializers"
+	"github.com/victor-0x29a/school/utils"
 )
 
 func AuthByRole(role string) gin.HandlerFunc {
@@ -29,25 +29,9 @@ func AuthByRole(role string) gin.HandlerFunc {
 			return
 		}
 
-		parsedToken, err := jwt.Parse(token, func(t *jwt.Token) (interface{}, error) {
-			return []byte(config.Config.APP_JWT_SECRET), nil
-		})
+		_, claims, err := utils.GetTokenEntity(token)
 
-		if err != nil {
-			c.AbortWithStatus(http.StatusUnauthorized)
-			return
-		}
-
-		if !parsedToken.Valid {
-			log.Println("Invalid token: ", token)
-			c.AbortWithStatus(http.StatusUnauthorized)
-			return
-		}
-
-		claims, ok := parsedToken.Claims.(jwt.MapClaims)
-
-		if !ok {
-			log.Println("Failed to parse token claims")
+		if err != nil || claims == nil {
 			c.AbortWithStatus(http.StatusUnauthorized)
 			return
 		}

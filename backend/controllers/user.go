@@ -29,6 +29,9 @@ func (controller UserController) CreateUser(c *gin.Context) {
 		return
 	}
 
+	// TODO: When JWT is role as admin, allow setting the role
+	userData.Role = "student" // Default role for new users
+
 	_, err = controller.Service.CreateUser(userData)
 
 	if err != nil {

@@ -23,7 +23,6 @@ func (service UserService) CreateUser(userData *dtos.User) (string, error) {
 	}
 
 	userData.Password = string(passwordBytes)
-	userData.Role = "student" // Default role for new users
 	userData.DateBirth = userData.DateBirth.UTC()
 
 	generatedId, err := service.Repository.CreateUser(userData)

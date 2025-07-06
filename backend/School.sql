@@ -16,7 +16,7 @@ CREATE TABLE "users" (
 );
 
 CREATE TABLE "school_subjects" (
-  "id" integer PRIMARY KEY,
+  "id" integer PRIMARY KEY AUTO_INCREMENT,
   "name" varchar(100) NOT NULL
 );
 

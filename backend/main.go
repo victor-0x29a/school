@@ -9,6 +9,7 @@ import (
 	"github.com/victor-0x29a/school/config"
 	"github.com/victor-0x29a/school/controllers"
 	"github.com/victor-0x29a/school/database"
+	"github.com/victor-0x29a/school/middlewares"
 	"github.com/victor-0x29a/school/repositories"
 	"github.com/victor-0x29a/school/services"
 	"github.com/victor-0x29a/school/validators"
@@ -53,6 +54,7 @@ func main() {
 		users := router.Group("/users")
 
 		users.POST("/create", usersController.CreateUser)
+		users.POST("/login", usersController.Login)
 	}
 
 	{
@@ -71,7 +73,7 @@ func main() {
 		common := router.Group("/common")
 		common.Use(ginratelimit.RateLimitByIP(tbCommon))
 
-		common.GET("/ping", commonController.Ping)
+		common.GET("/ping", middlewares.AuthByRole("admin"), commonController.Ping)
 	}
 
 	router.Run()

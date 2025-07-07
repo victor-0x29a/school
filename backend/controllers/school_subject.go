@@ -19,7 +19,7 @@ type SchoolSubjectController struct {
 func (controller SchoolSubjectController) ListSchoolSubjects(c *gin.Context) {
 	schoolSubjects, err := controller.Service.GetSchoolSubjects()
 	if err != nil {
-		log.Fatal("Failed to get school subjects:", err)
+		log.Print("Failed to get school subjects:", err)
 		c.JSON(http.StatusInternalServerError, serializers.SerializeInternalError(fmt.Errorf("failed to get school subjects, try again later")))
 		return
 	}
@@ -49,7 +49,7 @@ func (controller SchoolSubjectController) CreateSchoolSubject(c *gin.Context) {
 
 	id, err := controller.Service.CreateSchoolSubject(requestData)
 	if err != nil {
-		log.Fatal("Failed to create school subject:", err)
+		log.Print("Failed to create school subject:", err)
 		c.JSON(http.StatusInternalServerError, serializers.SerializeInternalError(fmt.Errorf("failed to create school subject, try again later")))
 		return
 	}

@@ -12,26 +12,22 @@ type QuestRepository struct {
 }
 
 func (repository QuestRepository) CreateQuest(questData *dtos.Quest) (int64, error) {
-	query := `INSERT INTO quest (is_checkable, question, result, options, correct_options_index, files) VALUES ($1, $2, $3, $4, $5, $6)`
+	var id int64
+	query := `INSERT INTO quest (is_checkable, question, result, options, correct_options_index, files) VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`
 
-	op, err := repository.Db.Exec(
+	err := repository.Db.QueryRow(
 		query,
 		questData.IsCheckable,
 		questData.Question,
 		questData.Result,
 		pq.Array(questData.Options),
 		pq.Array(questData.CorrectOptionsIndex),
-		questData.Files)
+		pq.Array(questData.Files)).Scan(&id)
 
 	if err != nil {
 		return 0, err
 	}
 
-	id, err := op.LastInsertId()
-
-	if err != nil {
-		return 0, err
-	}
 	return id, nil
 }
 

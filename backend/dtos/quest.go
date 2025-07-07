@@ -1,10 +1,19 @@
 package dtos
 
+type CreateQuestRequest struct {
+	IsCheckable         bool     `json:"is_checkable"`
+	Question            string   `json:"question" validate:"minlength=1,maxlength=256"`
+	Result              string   `json:"result" validate:"maxlength=128"`
+	Options             []string `json:"options"`
+	CorrectOptionsIndex []int    `json:"correct_options_index"`
+	Files               []string `json:"files_base64" validate:"maxlengthstringchilds=4500000,maxsize=5"` // Base64 encoded files, max size 4.5MB each
+}
+
 type Quest struct {
 	Id                  int64    `json:"id"`
 	IsCheckable         bool     `json:"is_checkable"`
-	Question            string   `json:"question"`
-	Result              string   `json:"result"`
+	Question            string   `json:"question" validate:"minlength=1,maxlength=256"`
+	Result              string   `json:"result" validate:"maxlength=128"`
 	Options             []string `json:"options"`
 	CorrectOptionsIndex []int    `json:"correct_options_index"`
 	Files               []byte   `json:"files,omitempty"`

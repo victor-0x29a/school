@@ -24,6 +24,20 @@ func SetupRouterTest() *gin.Engine {
 	router := gin.Default()
 
 	{
+		questController := controllers.QuestController{
+			Service: services.QuestService{
+				Repository: repositories.QuestRepository{
+					Db: conn,
+				},
+			},
+		}
+
+		quests := router.Group("/quests")
+
+		quests.POST("/create", middlewares.AuthByRole("admin"), questController.CreateQuest)
+	}
+
+	{
 		schoolSubjectController := controllers.SchoolSubjectController{
 			Service: services.SchoolSubjectService{
 				Repository: repositories.SchoolSubjectRepository{

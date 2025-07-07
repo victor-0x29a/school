@@ -16,7 +16,7 @@ CREATE TABLE "users" (
 );
 
 CREATE TABLE "school_subjects" (
-  "id" integer PRIMARY KEY AUTO_INCREMENT,
+  "id" SERIAL PRIMARY KEY,
   "name" varchar(100) NOT NULL
 );
 
@@ -27,7 +27,7 @@ CREATE TABLE "history_tests" (
 );
 
 CREATE TABLE "quest" (
-  "id" integer PRIMARY KEY AUTO_INCREMENT,
+  "id" SERIAL PRIMARY KEY,
   "is_checkable" boolean,
   "question" varchar(350) NOT NULL,
   "options" text[] CHECK (cardinality(options) <= 350),

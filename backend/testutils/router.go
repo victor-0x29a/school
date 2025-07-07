@@ -5,6 +5,7 @@ import (
 	"github.com/victor-0x29a/school/config"
 	"github.com/victor-0x29a/school/controllers"
 	"github.com/victor-0x29a/school/database"
+	"github.com/victor-0x29a/school/middlewares"
 	"github.com/victor-0x29a/school/repositories"
 	"github.com/victor-0x29a/school/services"
 	"github.com/victor-0x29a/school/validators"
@@ -21,6 +22,20 @@ func SetupRouterTest() *gin.Engine {
 	}
 
 	router := gin.Default()
+
+	{
+		schoolSubjectController := controllers.SchoolSubjectController{
+			Service: services.SchoolSubjectService{
+				Repository: repositories.SchoolSubjectRepository{
+					Db: conn,
+				},
+			},
+		}
+
+		schoolSubjects := router.Group("/school-subjects")
+
+		schoolSubjects.POST("/create", middlewares.AuthByRole("admin"), schoolSubjectController.CreateSchoolSubject)
+	}
 
 	{
 		userRepository := repositories.UserRepository{

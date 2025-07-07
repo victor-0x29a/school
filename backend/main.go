@@ -41,6 +41,20 @@ func main() {
 	router := SetupRouter()
 
 	{
+		schoolSubjectController := controllers.SchoolSubjectController{
+			Service: services.SchoolSubjectService{
+				Repository: repositories.SchoolSubjectRepository{
+					Db: conn,
+				},
+			},
+		}
+
+		schoolSubjects := router.Group("/school-subjects")
+
+		schoolSubjects.POST("/create", middlewares.AuthByRole("admin"), schoolSubjectController.CreateSchoolSubject)
+	}
+
+	{
 		usersRepository := repositories.UserRepository{
 			Db: conn,
 		}

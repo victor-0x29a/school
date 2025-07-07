@@ -11,17 +11,14 @@ type SchoolSubjectRepository struct {
 }
 
 func (repository SchoolSubjectRepository) CreateSchoolSubject(requestData dtos.CreateSchoolSubjectRequest) (int64, error) {
-	query := `INSERT INTO school_subjects (name) VALUES ($1)`
-	op, err := repository.Db.Exec(query, requestData.Name)
+	var id int64
+	query := `INSERT INTO school_subjects (name) VALUES ($1) RETURNING id`
+	err := repository.Db.QueryRow(query, requestData.Name).Scan(&id)
 
 	if err != nil {
 		return 0, err
 	}
 
-	id, err := op.LastInsertId()
-	if err != nil {
-		return 0, err
-	}
 	return id, nil
 }
 

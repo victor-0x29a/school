@@ -52,6 +52,7 @@ func main() {
 		schoolSubjects := router.Group("/school-subjects")
 
 		schoolSubjects.POST("/create", middlewares.AuthByRole("admin"), schoolSubjectController.CreateSchoolSubject)
+		schoolSubjects.GET("/list", schoolSubjectController.ListSchoolSubjects)
 	}
 
 	{

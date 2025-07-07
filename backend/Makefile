@@ -2,7 +2,7 @@ dev:
 	export ENVIRONMENT=DEVELOPMENT && go run main.go
 
 test:
-	export ENVIRONMENT=TEST && go test ./controllers
+	export ENVIRONMENT=TEST && go clean -testcache && go test ./controllers
 
 create-databases:
 	docker compose up -d

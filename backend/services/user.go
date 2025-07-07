@@ -66,7 +66,7 @@ func (service UserService) Login(requestParams dtos.LoginRequest) (*dtos.User, s
 	stringifiedToken, err := token.SignedString(key)
 
 	if err != nil {
-		log.Fatalf("Failed to sign token: %v", err)
+		log.Printf("Failed to sign token: %v", err)
 		return nil, "", err
 	}
 

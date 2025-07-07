@@ -10,4 +10,6 @@ func Init() {
 	Validate.RegisterValidation("minlength", MinLength)
 	Validate.RegisterValidation("maxlength", MaxLength)
 	Validate.RegisterValidation("minyear", MinYear)
+	Validate.RegisterValidation("maxlengthstringchilds", MaxLengthStringChilds)
+	Validate.RegisterValidation("maxsize", MaxSize)
 }

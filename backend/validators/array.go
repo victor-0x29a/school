@@ -29,5 +29,5 @@ func MaxSize(fl validator.FieldLevel) bool {
 
 	fmt.Sscanf(param, "%d", &max)
 
-	return fl.Field().Len() > max
+	return fl.Field().Len() <= max
 }

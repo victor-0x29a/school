@@ -91,5 +91,7 @@ func (controller QuestController) GetQuestFile(c *gin.Context) {
 		return
 	}
 
-	c.Data(http.StatusOK, "image/png", file)
+	contentType := http.DetectContentType(file)
+
+	c.Data(http.StatusOK, contentType, file)
 }

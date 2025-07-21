@@ -35,6 +35,8 @@ func SetupRouterTest() *gin.Engine {
 		quests := router.Group("/quests")
 
 		quests.POST("/create", middlewares.AuthByRole("admin"), questController.CreateQuest)
+
+		quests.GET("/attachment", middlewares.AuthByRole("student"), questController.GetQuestFile)
 	}
 
 	{

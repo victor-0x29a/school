@@ -16,5 +16,10 @@ type Quest struct {
 	Result              string   `json:"result" validate:"maxlength=128"`
 	Options             []string `json:"options"`
 	CorrectOptionsIndex []int    `json:"correct_options_index"`
-	Files               []byte   `json:"files,omitempty"`
+	Files               [][]byte `json:"files,omitempty"`
+}
+
+type GetQuestFile struct {
+	FileIndex string `validate:"maxlength=1,minlength=1"`
+	QuestId   string `validate:"maxlength=10,minlength=1"`
 }

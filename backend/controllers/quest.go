@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 	"github.com/victor-0x29a/school/dtos"
@@ -47,4 +48,48 @@ func (controller QuestController) CreateQuest(c *gin.Context) {
 	c.JSON(http.StatusCreated, gin.H{
 		"quest_id": questId,
 	})
+}
+
+func (controller QuestController) GetQuestFile(c *gin.Context) {
+	fileIndex := c.Query("file_index")
+	questId := c.Query("quest_id")
+
+	dto := dtos.GetQuestFile{
+		FileIndex: fileIndex,
+		QuestId:   questId,
+	}
+
+	err := validators.Validate.Struct(&dto)
+
+	if err != nil {
+		c.JSON(http.StatusUnprocessableEntity, serializers.SerializeValidatorError(err))
+		return
+	}
+
+	parsedFileIndex, err := strconv.Atoi(fileIndex)
+	if err != nil {
+		c.JSON(http.StatusUnprocessableEntity, serializers.SerializeValidatorError(fmt.Errorf("file_index must be a number")))
+		return
+	}
+
+	parsedQuestId, err := strconv.Atoi(questId)
+	if err != nil {
+		c.JSON(http.StatusUnprocessableEntity, serializers.SerializeValidatorError(fmt.Errorf("quest_id must be a number")))
+		return
+	}
+
+	file, err := controller.Service.GetFileByQuest(int64(parsedQuestId), parsedFileIndex)
+
+	if err == nil && file == nil {
+		c.Status(http.StatusNotFound)
+		return
+	}
+
+	if err != nil {
+		log.Print(err)
+		c.Status(http.StatusInternalServerError)
+		return
+	}
+
+	c.Data(http.StatusOK, "image/png", file)
 }

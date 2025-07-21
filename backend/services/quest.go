@@ -27,7 +27,7 @@ func (questService QuestService) GetQuestById(id int64) (*dtos.Quest, error) {
 }
 
 func (questService QuestService) CreateQuest(questData *dtos.CreateQuestRequest) (int64, error, error) {
-	var parsedFiles []byte
+	var parsedFiles [][]byte
 
 	for fileIndex, file := range questData.Files {
 		decodedFile, err := base64.StdEncoding.DecodeString(file)
@@ -49,7 +49,7 @@ func (questService QuestService) CreateQuest(questData *dtos.CreateQuestRequest)
 			return 0, nil, fmt.Errorf("unsupported image format: %s for file: %d", format, fileIndex)
 		}
 
-		parsedFiles = append(parsedFiles, decodedFile...)
+		parsedFiles = append(parsedFiles, decodedFile)
 	}
 
 	if questData.IsCheckable && len(questData.Options) == 0 {
@@ -76,4 +76,17 @@ func (questService QuestService) CreateQuest(questData *dtos.CreateQuestRequest)
 	}
 
 	return id, nil, nil
+}
+
+func (questService QuestService) GetFileByQuest(questId int64, fileIndex int) ([]byte, error) {
+	files, err := questService.Repository.GetFilesByQuestId(questId)
+	if err != nil {
+		return nil, err
+	}
+
+	if files == nil || len(files) <= (fileIndex) {
+		return nil, nil
+	}
+
+	return files[fileIndex], nil
 }

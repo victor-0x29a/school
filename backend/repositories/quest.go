@@ -47,3 +47,20 @@ func (repository QuestRepository) GetQuestById(id int64) (*dtos.Quest, error) {
 
 	return quest, nil
 }
+
+func (repository QuestRepository) GetFilesByQuestId(id int64) ([][]byte, error) {
+	row := repository.Db.QueryRow("SELECT files FROM quest WHERE id = $1", id)
+
+	var files pq.ByteaArray
+	err := row.Scan(&files)
+
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil
+		}
+
+		return nil, err
+	}
+
+	return [][]byte(files), nil
+}

@@ -18,7 +18,7 @@ type QuestService struct {
 	Repository repositories.QuestRepository
 }
 
-func (questService QuestService) GetQuestById(id int64) (*dtos.Quest, error) {
+func (questService QuestService) GetQuestById(id int64) (*dtos.ShowQuest, error) {
 	quest, err := questService.Repository.GetQuestById(id)
 	if err != nil {
 		return nil, err

@@ -95,3 +95,39 @@ func (controller QuestController) GetQuestFile(c *gin.Context) {
 
 	c.Data(http.StatusOK, contentType, file)
 }
+
+func (controller QuestController) ShowQuest(c *gin.Context) {
+	questId := c.Query("quest_id")
+
+	dto := dtos.GetQuest{
+		QuestId: questId,
+	}
+
+	err := validators.Validate.Struct(&dto)
+
+	if err != nil {
+		c.JSON(http.StatusUnprocessableEntity, serializers.SerializeValidatorError(err))
+		return
+	}
+
+	parsedQuestId, err := strconv.Atoi(questId)
+	if err != nil {
+		c.JSON(http.StatusUnprocessableEntity, serializers.SerializeValidatorError(fmt.Errorf("quest_id must be a number")))
+		return
+	}
+
+	quest, err := controller.Service.GetQuestById(int64(parsedQuestId))
+
+	if err == nil && quest == nil {
+		c.Status(http.StatusNotFound)
+		return
+	}
+
+	if err != nil {
+		log.Print(err)
+		c.Status(http.StatusInternalServerError)
+		return
+	}
+
+	c.JSON(http.StatusFound, quest)
+}

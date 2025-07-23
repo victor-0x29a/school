@@ -201,7 +201,7 @@ func TestLogin(t *testing.T) {
 
 	router.ServeHTTP(w2, req2)
 
-	assert.Equal(t, http.StatusOK, w2.Code)
+	assert.Equal(t, http.StatusNoContent, w2.Code)
 	assert.NotEmpty(t, w2.Header().Get("Authorization"))
 }
 

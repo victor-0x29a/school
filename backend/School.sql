@@ -41,6 +41,7 @@ CREATE TABLE "tests" (
   "title" varchar(100) NOT NULL,
   "quests" integer[] NOT NULL,
   "school_subject" integer NOT NULL,
+  "school_year" varchar(64) NOT NULL
   "created_at" date NOT NULL
 );
 

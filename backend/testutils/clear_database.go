@@ -15,4 +15,6 @@ func ClearDatabase() {
 	conn.Exec("TRUNCATE TABLE history_tests CASCADE")
 	conn.Exec("TRUNCATE TABLE school_subjects CASCADE")
 	conn.Exec("TRUNCATE TABLE users CASCADE")
+
+	defer conn.Close()
 }

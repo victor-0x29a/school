@@ -31,11 +31,11 @@ func (repository QuestRepository) CreateQuest(questData *dtos.Quest) (int64, err
 	return id, nil
 }
 
-func (repository QuestRepository) GetQuestById(id int64) (*dtos.Quest, error) {
-	query := `SELECT id, is_checkable, question, result, options, correct_options_index, files FROM quest WHERE id = $1`
+func (repository QuestRepository) GetQuestById(id int64) (*dtos.ShowQuest, error) {
+	query := `SELECT id, is_checkable, question, result, options, correct_options_index, COALESCE(cardinality(files), 0) AS files_count  FROM quest WHERE id = $1`
 	row := repository.Db.QueryRow(query, id)
 
-	quest := &dtos.Quest{}
+	quest := &dtos.ShowQuest{}
 	err := row.Scan(&quest.Id, &quest.IsCheckable, &quest.Question, &quest.Result, pq.Array(&quest.Options), pq.Array(&quest.CorrectOptionsIndex), &quest.Files)
 
 	if err != nil {

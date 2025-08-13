@@ -14,7 +14,7 @@ type TestRepository struct {
 func (repo TestRepository) CreateTest(questData *dtos.Test) (string, error) {
 	generatedId := uuid.New().String()
 
-	query := `INSERT INTO tests (id, title, quests, school_subject, created_at) VALUES ($1, $2, $3, $4, $5, $6)`
+	query := `INSERT INTO tests (id, title, quests, school_subject, created_at, school_year) VALUES ($1, $2, $3, $4, $5, $6, &7)`
 
 	_, err := repo.Db.Exec(
 		query,
@@ -23,6 +23,7 @@ func (repo TestRepository) CreateTest(questData *dtos.Test) (string, error) {
 		questData.Quests,
 		questData.SchoolSubject,
 		questData.CreatedAt,
+		questData.SchoolYear,
 	)
 
 	if err != nil {

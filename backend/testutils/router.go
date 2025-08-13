@@ -40,6 +40,25 @@ func SetupRouterTest() *gin.Engine {
 	}
 
 	{
+		testController := controllers.TestController{
+			Service: services.TestService{
+				Repository: repositories.TestRepository{
+					Db: conn,
+				},
+				ServiceSchoolSubject: services.SchoolSubjectService{
+					Repository: repositories.SchoolSubjectRepository{
+						Db: conn,
+					},
+				},
+			},
+		}
+
+		tests := router.Group("/tests")
+
+		tests.POST("/create", middlewares.AuthByRole("admin"), testController.CreateTest)
+	}
+
+	{
 		schoolSubjectController := controllers.SchoolSubjectController{
 			Service: services.SchoolSubjectService{
 				Repository: repositories.SchoolSubjectRepository{

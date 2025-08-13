@@ -72,6 +72,25 @@ func main() {
 	}
 
 	{
+		testController := controllers.TestController{
+			Service: services.TestService{
+				Repository: repositories.TestRepository{
+					Db: conn,
+				},
+				ServiceSchoolSubject: services.SchoolSubjectService{
+					Repository: repositories.SchoolSubjectRepository{
+						Db: conn,
+					},
+				},
+			},
+		}
+
+		tests := router.Group("/tests")
+
+		tests.POST("/create", middlewares.AuthByRole("admin"), testController.CreateTest)
+	}
+
+	{
 		usersRepository := repositories.UserRepository{
 			Db: conn,
 		}

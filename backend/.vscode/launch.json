@@ -9,7 +9,7 @@
             "type": "go",
             "request": "launch",
             "mode": "test",
-            "program": "/home/v0x29a/Documents/school/backend/controllers/user_test.go",
+            "program": "/home/v0x29a/Documents/school/backend/controllers/test_test.go",
             "env": {
                 "ENVIRONMENT": "TEST"
             }

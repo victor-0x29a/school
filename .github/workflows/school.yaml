@@ -1,14 +1,29 @@
-name: School back-end Specs
+name: School CI-CD
 
-on: [push]
+on:
+  push:
+    paths:
+      - "backend/**"
+      - "colegas-do-ensino/**"
 
 jobs:
-  test:
+  specs-backend:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/
+
     strategy:
       matrix:
         go-version: ["1.23.x"]
     steps:
+      - uses: dorny/paths-filter@v3
+        id: backend
+        with:
+          filters: |
+            backend:
+              - 'backend/**'
+
       - uses: actions/checkout@v4
 
       - name: Setup Go ${{ matrix.go-version }}
@@ -17,13 +32,16 @@ jobs:
           go-version: ${{ matrix.go-version }}
 
       - name: Install Docker Compose
+        if: steps.backend.outputs.backend == 'true'
         run: sudo apt-get update && sudo apt-get install docker-compose -y
 
       - name: Up containers
+        if: steps.backend.outputs.backend == 'true'
         run: make create-databases
         working-directory: ./backend
 
       - name: Wait for database
+        if: steps.backend.outputs.backend == 'true'
         run: |
           until docker exec school_postgres_test pg_isready; do
             echo "Waiting the database..."
@@ -32,13 +50,16 @@ jobs:
         working-directory: ./backend
 
       - name: Install dependencies
+        if: steps.backend.outputs.backend == 'true'
         run: make install
         working-directory: ./backend
 
       - name: Load SQL file
+        if: steps.backend.outputs.backend == 'true'
         run: make load-sql-file
         working-directory: ./backend
 
       - name: Run tests
+        if: steps.backend.outputs.backend == 'true'
         run: make test
         working-directory: ./backend

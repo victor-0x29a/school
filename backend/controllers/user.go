@@ -75,5 +75,5 @@ func (controller UserController) Login(c *gin.Context) {
 	}
 
 	c.Header("Authorization", token)
-	c.Status(http.StatusOK)
+	c.Status(http.StatusNoContent)
 }

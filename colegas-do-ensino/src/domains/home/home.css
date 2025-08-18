@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+.circle-container {
+    position: fixed;
+    width: 50vw;
+    height: 100vh;
+    transform: scaleX(1.5) scaleY(1.45);
+    border-radius: 50%;
+    top: 0%;
+    right: 50%;
+    background-color: var(--primary-color);
+
+    @media screen and (max-width: 1720px) {
+        top: 50%;
+        left: 50%;
+        transform: translateY(-50%) translateX(-50%);
+    }
+
+    @media screen and (max-width: 1370px) {
+        width: 80vw;
+    }
+
+    @media screen and (max-width: 860px) {
+        width: 100vw;
+        height: 100vh;
+        border-radius: initial;
+    }
+}
+
+.to-right {
+    @media screen and (min-width: 1720px) {
+        transform: translateX(200%) scaleX(1.5) scaleY(1.45);
+        right: 100%;
+    }
+}
+
+.to-right > .circle-content {
+    @media screen and (min-width: 1720px) {
+        right: 20%;
+    }
+}
+
+.circle-content {
+    position: absolute;
+    width: 700px;
+    height: 400px;
+    top: 50%;
+    right: 0%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    user-select: none;
+
+    @media screen and (max-width: 1370px) {
+        left: 50%;
+        right: initial;
+
+        transform: translateY(-50%) translateX(-50%);
+    }
+}

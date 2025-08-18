@@ -1,0 +1,12 @@
+/* input {
+  border: 2px solid var(--foreground-50);
+  border-radius: var(--round-element-radius);
+  outline: none;
+  background-color: var(--foreground-10);
+  padding: var(--input-padding);
+}
+
+input:hover, input:active, input:focus {
+  outline: none;
+  border-color: var(--foreground);
+} */

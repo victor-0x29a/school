@@ -12,12 +12,15 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { useCallback, useState } from "react";
+import { useParams } from "@/hooks/useParams";
 
 export default function Home() {
+  const { setParams, params } = useParams();
+
   const [formState, setFormState] = useState({
-    register: false,
-    login: false,
-    home: true,
+    register: params?.register === "open" && params?.login === "close",
+    login: params?.login === "open",
+    home: !(params?.login === "open" || params?.register === "open"),
   });
 
   const openLogin = useCallback(() => {
@@ -26,7 +29,11 @@ export default function Home() {
       home: false,
       login: true,
     });
-  }, []);
+    setParams([
+      ["login", "open"],
+      ["register", "close"],
+    ]);
+  }, [setParams]);
 
   const openRegister = useCallback(() => {
     setFormState({
@@ -34,7 +41,11 @@ export default function Home() {
       home: false,
       login: false,
     });
-  }, []);
+    setParams([
+      ["login", "close"],
+      ["register", "open"],
+    ]);
+  }, [setParams]);
 
   return (
     <Container>

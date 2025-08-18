@@ -16,8 +16,6 @@ export const useParams = () => {
         paramsToAdd.set(paramKey, paramValue);
       });
 
-      console.log(paramsToAdd.toString());
-
       router.push(`${pathname}?${paramsToAdd.toString()}`);
     },
     [pathname, router, searchParams]

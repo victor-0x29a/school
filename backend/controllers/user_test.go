@@ -110,7 +110,7 @@ func TestMustRejectMinYear(t *testing.T) {
 		Name:      "Victor Cesar",
 		Email:     "cartoonbr494@gmail.com",
 		Password:  "senha123",
-		DateBirth: time.Now().UTC().AddDate(-17, 0, 0),
+		DateBirth: time.Now().UTC().AddDate(-11, 0, 0),
 		Role:      "student",
 	}
 	body, _ := json.Marshal(user)

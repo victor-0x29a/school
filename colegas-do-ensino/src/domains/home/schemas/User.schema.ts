@@ -23,7 +23,7 @@ export const RegisterSchema = object().shape({
         .max(64, 'O primeiro nome deve ter no máximo 64 caracteres'),
     passwordConfirmation: string()
         .typeError('Preencha a confirmação de senha')
-        .required('A confirmação de senha é obrigatória')
+        .required('A confirmação é obrigatória')
         .test({
             name: 'password-confirmation',
             message: 'As senhas não coincidem',

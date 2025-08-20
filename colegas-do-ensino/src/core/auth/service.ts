@@ -6,7 +6,11 @@ import { AuthModel } from "./model";
 const authService = createService('users')
 
 const registerUser = (payload: RegisterUserDto) => {
-    return authService.post('/create', AuthModel.toExternal(payload)).catch(ErrorHandler('Tente novamente mais tarde'))
+    return authService.post('/create', AuthModel.toExternal(payload), {
+        headers: {
+            "Content-Type": "application/json"
+        }
+    }).catch(ErrorHandler('Tente novamente mais tarde'))
 }
 
 export {

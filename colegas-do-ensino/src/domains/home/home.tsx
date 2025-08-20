@@ -3,7 +3,6 @@
 import { Container } from "@/components/container/Container";
 import { ArrowRightIcon } from "@radix-ui/react-icons";
 import { LoginForm as StudentLoginForm } from "../student/forms/login";
-import { RegisterForm as UserRegisterForm } from "../user/forms/register";
 
 import AcademicIcon from "../../../public/academic.svg";
 import "./home.css";
@@ -13,6 +12,7 @@ import Link from "next/link";
 
 import { useCallback, useState } from "react";
 import { useParams } from "@/hooks/useParams";
+import { RegisterState } from "./states/register";
 
 export default function Home() {
   const { setParams, params } = useParams();
@@ -95,12 +95,7 @@ export default function Home() {
               <StudentLoginForm openRegister={openRegister} />
             </div>
           )}
-          {formState.register && (
-            <div>
-              <h1 className="font-bold text-2xl mb-4">Cadastro de estudante</h1>
-              <UserRegisterForm openLogin={openLogin} />
-            </div>
-          )}
+          {formState.register && <RegisterState openLogin={openLogin} />}
         </div>
       </div>
     </Container>

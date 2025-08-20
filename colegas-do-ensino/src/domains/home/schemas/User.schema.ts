@@ -10,17 +10,17 @@ export const RegisterSchema = object().shape({
     name: string()
         .required('O primeiro nome é obrigatório')
         .typeError('Preencha o primeiro nome')
-        .min(5, 'O primeiro nome deve ter no mínimo 5 caracteres')
-        .max(25, 'O primeiro nome deve ter no máximo 25 caracteres'),
+        .min(5, 'Deve ter no mínimo 5 caracteres')
+        .max(25, 'Deve ter no máximo 25 caracteres'),
     email: string()
-        .required('O email é obrigatório')
+        .required('O e-mail é obrigatório')
         .typeError('Preencha o email')
         .email('O email deve ser válido'),
     password: string()
         .required('A senha é obrigatória')
         .typeError('Preencha a senha')
-        .min(8, 'O primeiro nome deve ter no mínimo 8 caracteres')
-        .max(64, 'O primeiro nome deve ter no máximo 64 caracteres'),
+        .min(8, 'Deve ter no mínimo 8 caracteres')
+        .max(64, 'Deve ter no máximo 64 caracteres'),
     passwordConfirmation: string()
         .typeError('Preencha a confirmação de senha')
         .required('A confirmação é obrigatória')

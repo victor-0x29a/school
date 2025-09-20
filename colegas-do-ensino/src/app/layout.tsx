@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { Toast } from "radix-ui";
+import { ToastProvider } from "@/context/toast.context";
+import { Toaster } from "@/components/Toaster/Toaster";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -19,7 +22,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} antialiased`}>{children}</body>
+      <body className={`${inter.variable} antialiased`}>
+        <ToastProvider>
+          <Toast.Provider swipeDirection="right">
+            {children}
+            <Toaster />
+          </Toast.Provider>
+        </ToastProvider>
+      </body>
     </html>
   );
 }

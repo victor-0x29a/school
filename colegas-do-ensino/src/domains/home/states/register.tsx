@@ -7,9 +7,13 @@ import { RegisterSchema } from "../schemas/User.schema";
 import type { RegisterSchemaType } from "../schemas/User.schema";
 import { useCallback, useState } from "react";
 import { registerUser } from "@/core";
+import { useToast } from "@/hooks/useToast";
 
 export const RegisterState = ({ openLogin }: { openLogin: () => void }) => {
   const [isLoading, setIsLoading] = useState(false);
+
+  const { addToast } = useToast();
+
   const { register, control, handleSubmit } = useForm<RegisterSchemaType>({
     resolver: yupResolver(RegisterSchema),
   });
@@ -33,6 +37,7 @@ export const RegisterState = ({ openLogin }: { openLogin: () => void }) => {
 
   const onSubmit = handleSubmit(postRegister, (error) => {
     console.warn(error);
+    addToast("ei kkkk", "Erro");
   });
 
   return (
